@@ -146,6 +146,11 @@ td.r,th.r{text-align:end}
 .payrow{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:start}
 .payrow input{min-width:0}
 .linkbtn{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--accent);font-weight:600;font-size:.78rem;cursor:pointer}
+.photoprev{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.photoprev img{width:96px;height:96px;object-fit:cover;border-radius:8px;background:#fff;flex-shrink:0}
+.photoprev div{display:flex;flex-direction:column;gap:2px;min-width:0}.photoprev span{font-size:.8rem;color:var(--muted)}
+.thumb img{width:44px;height:44px;object-fit:cover;border-radius:6px;display:block}
+.tagcell{display:flex;align-items:center;gap:8px}.thumb-sm{width:36px;height:36px;object-fit:cover;border-radius:6px;background:#fff;flex-shrink:0}
 .lang{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
 html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{font-family:var(--font-urdu)}
 html[dir="rtl"] .num{unicode-bidi:plaintext}
@@ -199,7 +204,7 @@ const TX={
  oldGold:["Old gold (exchange)","پرانا سونا (تبادلہ)"], weightG:["Weight (gm)","وزن (گرام)"], testKarat:["Tested karat","ٹیسٹ شدہ قیراط"], deduction:["Deduction %","کٹوتی %"],
  discountRs:["Discount (Rs)","رعایت (روپے)"], receivedRs:["Amount received (Rs)","وصول رقم (روپے)"], saveBill:["Save bill","بل محفوظ کریں"],
  netWt:["Net weight","خالص وزن"], wastage:["Wastage","چھیجت"], goldWt:["Gold weight","سونے کا وزن"], gold:["Gold","سونا"], makingL:["Making","مزدوری"], stone:["Stone","نگ"],
- itemTotal:["Item total","آئٹم کل"], addNewItem:["+ Add New Item","+ نیا زیور شامل کریں"], cancel:["Cancel","منسوخ"], newCustBtn:["New Customer","نیا گاہک"], saveCust:["Save customer","گاہک محفوظ کریں"], custAdded:["Customer added","گاہک شامل ہو گیا"], custExists:["Customer already exists — selected","یہ گاہک پہلے سے موجود ہے — منتخب کر لیا"], enterReceived:["Enter amount received","وصول رقم درج کریں"], needReceived:["Please enter the amount received first","پہلے وصول رقم درج کریں"], fullPay:["Full payment","پوری رقم"], changeBack:["Change to return","واپس کرنی ہے"], clearConfirmNote:["Only sample (demo) entries are removed. Your own stock, bills, customers and ledger stay. A backup file downloads first.","صرف نمونہ (ڈیمو) اندراجات مٹیں گے۔ آپ کا اپنا اسٹاک، بل، گاہک اور کھاتہ محفوظ رہے گا۔ پہلے بیک اپ فائل ڈاؤن لوڈ ہوگی۔"], demoNone:["No demo data left","کوئی ڈیمو ڈیٹا باقی نہیں"], entryType:["Type","قسم"], tBillBal:["Bill balance","بل کا بقایا"], tPayment:["Payment / Advance","وصولی / ایڈوانس"], tCredit:["Credit given","ادھار"], clearDemo:["Clear demo data","ڈیمو ڈیٹا صاف کریں"], clearNote:["Removes all sample stock, bills, customers, artisans and ledger. Shop name, rates and settings stay.","تمام نمونہ اسٹاک، بل، گاہک، کاریگر اور کھاتہ مٹا دیتا ہے۔ دکان کا نام، ریٹ اور سیٹنگز رہیں گی۔"], demoCleared:["Demo data cleared","ڈیمو ڈیٹا صاف ہو گیا"], print:["Print","پرنٹ"], printTip:["Print opens your printer or Save as PDF option.","پرنٹ دبانے پر پرنٹر یا PDF محفوظ کرنے کا آپشن کھلے گا۔"], allBills:["All Bills","تمام بل"], billsSub:["Open any old bill to view or print a duplicate copy","کوئی بھی پرانا بل کھولیں، دیکھیں یا ڈپلیکیٹ پرنٹ کریں"], billSearch:["Search: bill no, name or mobile","تلاش: بل نمبر، نام یا موبائل"], viewPrint:["View / Print","دیکھیں / پرنٹ"], noBills:["No bills found","کوئی بل نہیں ملا"], mobile:["Mobile","موبائل"], custName:["Customer Name","گاہک کا نام"], custMobile:["Mobile No","موبائل نمبر"], totalWastage:["Total wastage","کل چھیجت"], backupTitle:["Backup","بیک اپ"], backupNote:["Download a copy of all your data (stock, bills, artisans, ledger, settings) to keep safe. Use Restore to load it back on any device.","اپنا سارا ڈیٹا (اسٹاک، بل، کاریگر، کھاتہ، سیٹنگز) فائل میں محفوظ کریں۔ بحال کر کے کسی بھی ڈیوائس پر دوبارہ لوڈ کر سکتے ہیں۔"], backupDl:["Download backup","بیک اپ ڈاؤن لوڈ کریں"], backupRestore:["Restore from backup","بیک اپ سے بحال کریں"], lastBackup:["Last backup: {0}","آخری بیک اپ: {0}"], noBackup:["No backup taken yet","ابھی تک کوئی بیک اپ نہیں لیا"], backupDone:["Backup downloaded","بیک اپ ڈاؤن لوڈ ہو گیا"], badFile:["This file is not a valid backup","یہ درست بیک اپ فائل نہیں"], restoreAsk:["Restore {0}? Current data will be replaced.","{0} بحال کریں؟ موجودہ ڈیٹا بدل جائے گا۔"], restoreYes:["Yes, restore","ہاں، بحال کریں"], restored:["Backup restored","بیک اپ بحال ہو گیا"], stockLevel:["Stock Level by Category","قسم کے لحاظ سے اسٹاک"], legIn:["In stock","اسٹاک میں"], legSold:["Sold","فروخت شدہ"], lvOut:["Out of stock","ختم"], lvLow:["Low — reorder","کم — خریداری کریں"], lvOk:["Enough stock","کافی اسٹاک"], lvNote:["Low = {0} items or fewer left (change in Settings). Bar length = weight in grams.","کم = {0} یا اس سے کم آئٹم باقی (سیٹنگز میں تبدیل کریں)۔ پٹی کی لمبائی = وزن (گرام)۔"], lowLimitL:["Low stock alert (items)","کم اسٹاک الرٹ (آئٹمز)"], searchPh:["Search: ring, chain, R001…","تلاش کریں: انگوٹھی، چین، R001…"], allCats:["All categories","تمام اقسام"], noMatch:["No matching items","کوئی آئٹم نہیں ملا"], autoTag:["(auto)","(خودکار)"], newCatPh:["New category name","نئی قسم کا نام"], addCat:["Add category","قسم شامل کریں"], catAdded:["Category added","قسم شامل ہو گئی"], catExists:["This category already exists","یہ قسم پہلے سے موجود ہے"], makingCol:["Making","مزدوری"], calcTitle:["Weight & Price Calculation","وزن اور قیمت کا حساب"], grossL:["Gross weight","کل وزن"], lessStone:["Less stone weight","نگ کا وزن منہا"],
+ itemTotal:["Item total","آئٹم کل"], addNewItem:["+ Add New Item","+ نیا زیور شامل کریں"], cancel:["Cancel","منسوخ"], photo:["Photo","تصویر"], addPhoto:["Add photo","تصویر لگائیں"], storageFull:["Phone storage for the app is full. Remove some photos or take a backup.","ایپ کی جگہ بھر گئی ہے۔ کچھ تصویریں ہٹائیں یا بیک اپ لیں۔"], newCustBtn:["New Customer","نیا گاہک"], saveCust:["Save customer","گاہک محفوظ کریں"], custAdded:["Customer added","گاہک شامل ہو گیا"], custExists:["Customer already exists — selected","یہ گاہک پہلے سے موجود ہے — منتخب کر لیا"], enterReceived:["Enter amount received","وصول رقم درج کریں"], needReceived:["Please enter the amount received first","پہلے وصول رقم درج کریں"], fullPay:["Full payment","پوری رقم"], changeBack:["Change to return","واپس کرنی ہے"], clearConfirmNote:["Only sample (demo) entries are removed. Your own stock, bills, customers and ledger stay. A backup file downloads first.","صرف نمونہ (ڈیمو) اندراجات مٹیں گے۔ آپ کا اپنا اسٹاک، بل، گاہک اور کھاتہ محفوظ رہے گا۔ پہلے بیک اپ فائل ڈاؤن لوڈ ہوگی۔"], demoNone:["No demo data left","کوئی ڈیمو ڈیٹا باقی نہیں"], entryType:["Type","قسم"], tBillBal:["Bill balance","بل کا بقایا"], tPayment:["Payment / Advance","وصولی / ایڈوانس"], tCredit:["Credit given","ادھار"], clearDemo:["Clear demo data","ڈیمو ڈیٹا صاف کریں"], clearNote:["Removes all sample stock, bills, customers, artisans and ledger. Shop name, rates and settings stay.","تمام نمونہ اسٹاک، بل، گاہک، کاریگر اور کھاتہ مٹا دیتا ہے۔ دکان کا نام، ریٹ اور سیٹنگز رہیں گی۔"], demoCleared:["Demo data cleared","ڈیمو ڈیٹا صاف ہو گیا"], print:["Print","پرنٹ"], printTip:["Print opens your printer or Save as PDF option.","پرنٹ دبانے پر پرنٹر یا PDF محفوظ کرنے کا آپشن کھلے گا۔"], allBills:["All Bills","تمام بل"], billsSub:["Open any old bill to view or print a duplicate copy","کوئی بھی پرانا بل کھولیں، دیکھیں یا ڈپلیکیٹ پرنٹ کریں"], billSearch:["Search: bill no, name or mobile","تلاش: بل نمبر، نام یا موبائل"], viewPrint:["View / Print","دیکھیں / پرنٹ"], noBills:["No bills found","کوئی بل نہیں ملا"], mobile:["Mobile","موبائل"], custName:["Customer Name","گاہک کا نام"], custMobile:["Mobile No","موبائل نمبر"], totalWastage:["Total wastage","کل چھیجت"], backupTitle:["Backup","بیک اپ"], backupNote:["Download a copy of all your data (stock, bills, artisans, ledger, settings) to keep safe. Use Restore to load it back on any device.","اپنا سارا ڈیٹا (اسٹاک، بل، کاریگر، کھاتہ، سیٹنگز) فائل میں محفوظ کریں۔ بحال کر کے کسی بھی ڈیوائس پر دوبارہ لوڈ کر سکتے ہیں۔"], backupDl:["Download backup","بیک اپ ڈاؤن لوڈ کریں"], backupRestore:["Restore from backup","بیک اپ سے بحال کریں"], lastBackup:["Last backup: {0}","آخری بیک اپ: {0}"], noBackup:["No backup taken yet","ابھی تک کوئی بیک اپ نہیں لیا"], backupDone:["Backup downloaded","بیک اپ ڈاؤن لوڈ ہو گیا"], badFile:["This file is not a valid backup","یہ درست بیک اپ فائل نہیں"], restoreAsk:["Restore {0}? Current data will be replaced.","{0} بحال کریں؟ موجودہ ڈیٹا بدل جائے گا۔"], restoreYes:["Yes, restore","ہاں، بحال کریں"], restored:["Backup restored","بیک اپ بحال ہو گیا"], stockLevel:["Stock Level by Category","قسم کے لحاظ سے اسٹاک"], legIn:["In stock","اسٹاک میں"], legSold:["Sold","فروخت شدہ"], lvOut:["Out of stock","ختم"], lvLow:["Low — reorder","کم — خریداری کریں"], lvOk:["Enough stock","کافی اسٹاک"], lvNote:["Low = {0} items or fewer left (change in Settings). Bar length = weight in grams.","کم = {0} یا اس سے کم آئٹم باقی (سیٹنگز میں تبدیل کریں)۔ پٹی کی لمبائی = وزن (گرام)۔"], lowLimitL:["Low stock alert (items)","کم اسٹاک الرٹ (آئٹمز)"], searchPh:["Search: ring, chain, R001…","تلاش کریں: انگوٹھی، چین، R001…"], allCats:["All categories","تمام اقسام"], noMatch:["No matching items","کوئی آئٹم نہیں ملا"], autoTag:["(auto)","(خودکار)"], newCatPh:["New category name","نئی قسم کا نام"], addCat:["Add category","قسم شامل کریں"], catAdded:["Category added","قسم شامل ہو گئی"], catExists:["This category already exists","یہ قسم پہلے سے موجود ہے"], makingCol:["Making","مزدوری"], calcTitle:["Weight & Price Calculation","وزن اور قیمت کا حساب"], grossL:["Gross weight","کل وزن"], lessStone:["Less stone weight","نگ کا وزن منہا"],
  wastageOf:["Wastage {0}%","چھیجت {0}%"], totalWt:["Total weight (net + wastage)","ٹوٹل وزن (خالص + چھیجت)"], goldValue:["Gold value","سونے کی قیمت"],
  makingPerGram:["Making ({0} × {1}/gm)","مزدوری ({0} × {1} فی گرام)"], makingFixed:["Making (total)","مزدوری (ٹوٹل)"], wastShort:["wastage","چھیجت"], netShort:["net","خالص"], itemsL:["Items","آئٹمز"], lessOld:["Less old gold","پرانا سونا منہا"], discount:["Discount","رعایت"],
  grandTotal:["Grand total","کل رقم"], received:["Received","وصول"], balLedger:["Balance (to ledger)","بقایا (کھاتے میں)"],
@@ -291,7 +296,7 @@ function demoData(){
 let S; try{S=JSON.parse(localStorage.getItem(STORE_KEY))}catch(e){}
 if(!S||!S.settings){S=demoData();S.demoMarked=1;}
 if(!S.mig15){S.settings.wastage=15;S.mig15=1;} /* one-time: default wastage now 15% */
-function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));return true}catch(e){return false}}
 let loggedIn=false, screen="home", cart=[], oldGold=null;
 
 /* ===== HELPERS ===== */
@@ -379,6 +384,7 @@ function Bill(){
   <section class="panel"><h2>${t("addItem")}</h2>
    <label>${t("pickStock")}<select id="bTag" onchange="pickTag()"><option value="">${t("manual")}</option>
     ${S.stock.filter(s=>!s.sold&&!cart.some(c=>c.tag==s.tag)).map(s=>`<option value="${s.tag}">${s.tag} · ${esc(s.name)} · ${s.gross} gm</option>`).join("")}</select></label>
+   <div id="bPhoto" class="photoprev" hidden></div>
    <div class="fields">
     <label>${t("itemName")}<input id="bName" placeholder="e.g. Ring"></label>
     <label>${t("karat")}<select id="bKarat" onchange="lockKarat()" oninput="live()">${KARATS.map(k=>`<option ${k==DEFAULT_KARAT?"selected":""}>${k}</option>`).join("")}</select></label>
@@ -428,7 +434,8 @@ function readItem(){return {tag:$("#bTag").value,name:$("#bName").value||"Jewell
 /* Karat is locked once chosen; pick "Enter manually" to start the item again */
 function lockKarat(){$("#bKarat").disabled=true;live()}
 function unlockKarat(){$("#bKarat").disabled=false}
-function pickTag(){const s=S.stock.find(x=>x.tag==$("#bTag").value);if(!s){unlockKarat();$("#bKarat").value=DEFAULT_KARAT;live();return}$("#bName").value=s.name;$("#bKarat").value=s.karat;$("#bKarat").disabled=true;$("#bGross").value=s.gross;$("#bNag").value=s.nag;const x=stockItem(s);$("#bWast").value=x.wastage;$("#bMazType").value=x.mazType;$("#bMaz").value=x.mazRate;live()}
+function showBillPhoto(s){const el=$("#bPhoto"),src=s&&photoOf(s);el.hidden=!src;el.innerHTML=src?`<img src="${src}" alt=""><div><b>${esc(s.tag)}</b><span>${esc(catName(s.cat))} · ${s.karat} · ${g(s.gross)}</span></div>`:""}
+function pickTag(){const s=S.stock.find(x=>x.tag==$("#bTag").value);if(!s){showBillPhoto(null);unlockKarat();$("#bKarat").value=DEFAULT_KARAT;live();return}$("#bName").value=s.name;$("#bKarat").value=s.karat;$("#bKarat").disabled=true;$("#bGross").value=s.gross;$("#bNag").value=s.nag;const x=stockItem(s);$("#bWast").value=x.wastage;$("#bMazType").value=x.mazType;$("#bMaz").value=x.mazRate;showBillPhoto(s);live()}
 /* Full weight breakdown (used in Stock > Add New Item) */
 function calcHTML(it,c){return `
  <div style="font-weight:700"><span>${t("calcTitle")}</span><span></span></div>
@@ -522,7 +529,7 @@ function showReceipt(b,dup){
 let stockFilter="all";
 /* Stock item with defaults for wastage/making */
 function stockItem(s){const st=S.settings;return {...s,nag:s.nag||0,wastage:s.wastage??st.wastage,mazType:s.mazType||st.mazType,mazRate:s.mazRate??st.mazRate,nagPrice:0}}
-function readStockForm(){return {tag:$("#sTag").value.trim(),name:$("#sCat").value,cat:$("#sCat").value,karat:$("#sKarat").value,gross:num("sGross"),nag:num("sNag"),wastage:num("sWast"),mazType:$("#sMazType").value,mazRate:num("sMaz"),nagPrice:0}}
+function readStockForm(){return {tag:$("#sTag").value.trim(),name:$("#sCat").value,cat:$("#sCat").value,karat:$("#sKarat").value,gross:num("sGross"),nag:num("sNag"),wastage:num("sWast"),mazType:$("#sMazType").value,mazRate:num("sMaz"),nagPrice:0,photo:stockPhoto||undefined}}
 function stockLive(){const it=readStockForm();$("#stockCalc").innerHTML=calcHTML(it,itemCalc(it))}
 function Stock(){
   const st=S.settings;
@@ -538,12 +545,13 @@ function Stock(){
    <label>${t("stoneWt")}<input id="sNag" type="number" step="0.01" value="0" oninput="stockLive()"></label>
    <label>${t("making")}<select id="sMazType" oninput="stockLive()"><option value="gram" ${st.mazType=="gram"?"selected":""}>${t("perGramOpt")}</option><option value="fixed" ${st.mazType=="fixed"?"selected":""}>${t("fixed")}</option></select></label>
    <label>${t("makingRate")}<input id="sMaz" type="number" value="" placeholder="0" oninput="stockLive()"></label>
+   <label>${t("photo")}<span class="row" style="flex-wrap:nowrap"><label class="btn ghost sm" style="flex-direction:row;color:var(--ink)">📷 ${t("addPhoto")}<input id="sPhoto" type="file" accept="image/*" capture="environment" hidden onchange="readPhoto(this)"></label><span id="sPhotoPrev" class="thumb" hidden></span></span></label>
   </div><div class="calc num" id="stockCalc"></div>
   <div class="row"><button class="btn" onclick="addStock()">${t("addToStock")}</button></div></section>
   ${stockChart()}
   <section class="panel"><div class="row">${[["all","all"],["in","inShopF"],["sold","soldF"]].map(([k,l])=>`<button class="chip ${stockFilter==k?"on":""}" onclick="stockFilter='${k}';Stock()">${t(l)}</button>`).join("")}</div>
   <div class="tbl"><table><tr><th>${t("tag")}</th><th>${t("itemName")}</th><th>${t("karat")}</th><th class="r">${t("weight")}</th><th class="r">${t("makingCol")}</th><th class="r">${t("valueToday")}</th><th>${t("status")}</th></tr>
-   ${list.map(s=>{const x=stockItem(s),c=itemCalc(x);return `<tr><td><b>${esc(s.tag)}</b></td><td>${esc(s.name==s.cat?catName(s.cat):s.name)}${s.name==s.cat?"":`<div class="muted small">${esc(catName(s.cat))}</div>`}</td><td>${s.karat}</td><td class="r num"><b>${g(c.goldWt)}</b><div class="muted small">${t("netShort")} ${g(c.net)} + ${t("wastShort")} ${g(c.wast)} (${x.wastage}%)</div><div class="muted small">${tmr(c.goldWt)}</div></td><td class="r num">${rs(c.maz)}<div class="muted small">${x.mazType=="gram"?rs(x.mazRate)+"/gm":t("fixed")}</div></td><td class="r num">${rs(c.goldVal)}</td><td>${s.sold?`<span class="pill off">${t("soldF")}</span>`:`<span class="pill ok">${t("inShopF")}</span>`}</td></tr>`}).join("")}
+   ${list.map(s=>{const x=stockItem(s),c=itemCalc(x),ph=photoOf(s);return `<tr><td><div class="tagcell">${ph?`<img class="thumb-sm" src="${ph}" alt="">`:""}<b>${esc(s.tag)}</b></div></td><td>${esc(s.name==s.cat?catName(s.cat):s.name)}${s.name==s.cat?"":`<div class="muted small">${esc(catName(s.cat))}</div>`}</td><td>${s.karat}</td><td class="r num"><b>${g(c.goldWt)}</b><div class="muted small">${t("netShort")} ${g(c.net)} + ${t("wastShort")} ${g(c.wast)} (${x.wastage}%)</div><div class="muted small">${tmr(c.goldWt)}</div></td><td class="r num">${rs(c.maz)}<div class="muted small">${x.mazType=="gram"?rs(x.mazRate)+"/gm":t("fixed")}</div></td><td class="r num">${rs(c.goldVal)}</td><td>${s.sold?`<span class="pill off">${t("soldF")}</span>`:`<span class="pill ok">${t("inShopF")}</span>`}</td></tr>`}).join("")}
   </table></div><p class="muted small" style="margin:0">${t("valueNote")}</p></section>`;
   autoTag();stockLive();
 }
@@ -560,9 +568,31 @@ function addCat(){const n=$("#newCat").value.trim();if(!n)return toast(t("enterN
   $("#newCat").value="";$("#catBox").hidden=true;autoTag();toast(t("catAdded"))}
 function addStock(){const f=readStockForm();if(!f.tag||f.gross<=0){toast(t("tagWt"));return}
   if(S.stock.some(s=>s.tag==f.tag)){toast(t("tagExists"));return}
-  delete f.nagPrice;S.stock.push({...f,sold:false});save();Stock();toast(t("addedStock")+": "+f.tag)}
+  delete f.nagPrice;if(!f.photo)delete f.photo;S.stock.push({...f,sold:false});
+  if(!save()){S.stock.pop();toast(t("storageFull"));return}stockPhoto=null;Stock();toast(t("addedStock")+": "+f.tag)}
 
 /* ===== STOCK REPORT (full preview) ===== */
+/* ===== PHOTOS ===== */
+let stockPhoto=null;
+/* shrink a photo to max 360px JPEG so many fit on the phone */
+function readPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const m=360,sc=Math.min(1,m/Math.max(im.width,im.height));
+    const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);stockPhoto=c.toDataURL("image/jpeg",0.7);
+    const p=$("#sPhotoPrev");p.hidden=false;p.innerHTML=`<img src="${stockPhoto}" alt="">`};im.src=r.result};r.readAsDataURL(f);inp.value=""}
+/* Sample drawings for demo items */
+function demoArt(cat){const bg="#f6efe0",gd="#c9962e",lt="#f3d27a",dk="#8a6418",st="#c0392b";
+  const shapes={
+   Ring:`<circle cx="60" cy="68" r="28" fill="none" stroke="${gd}" stroke-width="10"/><circle cx="60" cy="68" r="28" fill="none" stroke="${lt}" stroke-width="3"/><path d="M48 36 L60 22 L72 36 Z" fill="${st}" stroke="${dk}" stroke-width="2"/>`,
+   Chain:[...Array(9)].map((_,i)=>`<ellipse cx="${18+i*10.5}" cy="${60+Math.sin(i/1.3)*14}" rx="7" ry="4.5" fill="none" stroke="${i%2?gd:dk}" stroke-width="3" transform="rotate(${i%2?40:-40} ${18+i*10.5} ${60+Math.sin(i/1.3)*14})"/>`).join(""),
+   Bangle:`<ellipse cx="50" cy="62" rx="32" ry="20" fill="none" stroke="${gd}" stroke-width="9"/><ellipse cx="70" cy="56" rx="32" ry="20" fill="none" stroke="${dk}" stroke-width="7"/><ellipse cx="70" cy="56" rx="32" ry="20" fill="none" stroke="${lt}" stroke-width="2"/>`,
+   Earring:`<circle cx="40" cy="26" r="6" fill="${gd}"/><path d="M28 50 Q40 34 52 50 Q52 72 40 80 Q28 72 28 50Z" fill="${gd}" stroke="${dk}" stroke-width="2"/><circle cx="80" cy="26" r="6" fill="${gd}"/><path d="M68 50 Q80 34 92 50 Q92 72 80 80 Q68 72 68 50Z" fill="${gd}" stroke="${dk}" stroke-width="2"/><circle cx="40" cy="62" r="4" fill="${st}"/><circle cx="80" cy="62" r="4" fill="${st}"/>`,
+   Set:`<path d="M18 30 Q60 100 102 30" fill="none" stroke="${gd}" stroke-width="6"/>${[...Array(7)].map((_,i)=>{const a=0.25+i*0.083,x=18+84*a+(i-3)*2,y=30+70*Math.sin(Math.PI*a)*0.8;return `<circle cx="${x}" cy="${y}" r="${i==3?9:5}" fill="${i==3?st:lt}" stroke="${dk}" stroke-width="1.5"/>`}).join("")}`,
+   Pendant:`<path d="M30 22 Q60 50 90 22" fill="none" stroke="${gd}" stroke-width="3"/><path d="M60 44 C40 60 44 88 60 98 C76 88 80 60 60 44Z" fill="${gd}" stroke="${dk}" stroke-width="2"/><circle cx="60" cy="70" r="7" fill="${st}"/>`};
+  const body=shapes[cat]||`<circle cx="60" cy="60" r="26" fill="${gd}" stroke="${dk}" stroke-width="3"/>`;
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="${bg}"/>${body}</svg>`)}
+const photoOf=s=>s.photo||(s.demo?demoArt(s.cat):"");
+
 /* Stock level chart: per category, in-stock vs sold weight */
 const lowLimit=()=>S.settings.lowLimit??2;
 function stockChart(){
